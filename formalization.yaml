@@ -1,0 +1,87 @@
+version: "v0.4"
+project:
+  name: "Radial projection and a four-point Fermat–Weber inequality"
+  description: >-
+    For four nonzero vectors with equal inner products on opposite edges,
+    a single nonpositive row sum of the normalized Gram matrix suffices for
+    a scale-invariant bound on the sum of the unit directions. We characterize
+    equality, prove the endpoint t = 1 of MathOverflow question 516643 and
+    give a positive interval of validity ending at that endpoint.
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52A40", "46C05"]
+sources:
+  - title: "Radial projection and a four-point Fermat–Weber inequality"
+    type: original-proof
+    relationship: other
+    location: "README.md, Sections 1–4"
+    note: "The proof compares opposite edges using a single row of the normalized Gram matrix, then uses the equality criterion to obtain an interval."
+  - title: "Directional cocoercivity of a four-point Fermat–Weber functional"
+    type: "web discussion"
+    relationship: background
+    authors: ["Paradox"]
+    id: "https://mathoverflow.net/questions/516643/directional-cocoercivity-of-a-four-point-fermat-weber-functional"
+    note: "The question motivates Sections 3 and 4 and gives the equivalent norm formulation."
+related_formalizations: []
+status:
+  scope: "The radial projection inequality and equality criterion of Section 1, the endpoint inequality and equality criterion of Section 3, and the explicit interval in Section 4."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: FourPointWeber.radial_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FourPointWeber.weber_endpoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: FourPointWeber.weber_interval
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (max)"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0 and Mathlib at the pinned revision, tested in an offline sandbox."
+      prompting_notes: "Codex developed the proof and its generalization from earlier project notes, formalized the statements, and drafted the exposition under the direction of Ranbaixin."
+fidelity:
+  divergences: >-
+    The result treats the endpoint and a positive interval ending there.
+    The full parameter range remains unresolved. The Lean statements use
+    the equivalent norm formulation with total normalization, exclude collisions
+    at the endpoint and allow any real inner product space. The illustrative
+    Gram matrix, noncollision observation and gradient interpretation are
+    outside the three formal targets.
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate OpenAI Codex agent checked the mathematical argument,
+    the statement correspondence, the limits of the claims and the prior
+    work disclosures. Offline verification used the six Comparator kernels
+    and an axiom audit on the solution. The challenge module is a separate
+    statement template. No human peer review is claimed.
+alignment:
+  namespace: FourPointWeber
+  statements:
+    - source: "README.md, Section 1, radial projection theorem"
+      lean: FourPointWeber.radial_projection
+      module: Solution
+      status: proved
+    - source: "README.md, Section 3, endpoint inequality"
+      lean: FourPointWeber.weber_endpoint
+      module: Solution
+      status: proved
+    - source: "README.md, Section 4, explicit interval"
+      lean: FourPointWeber.weber_interval
+      module: Solution
+      status: proved
