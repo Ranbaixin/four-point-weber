@@ -121,3 +121,22 @@ For $F(y)=\sum_i\|2x_i-y\|$ in Euclidean space, the gradient increment is $\delt
 Run **lake build Solution Challenge** with Lean 4.35.0 and the pinned Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. [Solution.lean](Solution.lean) contains the three proofs. [Challenge.lean](Challenge.lean) contains the same statements with intentional proof holes for comparison. [comparator.json](comparator.json) lists the declarations and permitted axioms. Lean uses the total normalization function $N$ and assumes avoidance of collisions only at the endpoint. The Gram matrix example, the noncollision observation for earlier times and the gradient interpretation provide context outside the three formal statements.
 
 Ranbaixin directs and maintains this project. OpenAI Codex with GPT-6.3 Astra developed the projection argument from earlier project notes, wrote the Lean proofs and drafted this text.
+
+## Palomar review
+
+This clarification refers to [the reviewed commit](https://github.com/Ranbaixin/four-point-weber/tree/5ce6e4c3fe9e27b7ef8ceaddb0006282b31584a1). The Lean proofs and submission metadata are unchanged.
+
+## Offline verification before submission
+
+The separate local Comparator run checked `FourPointWeber.radial_projection`, `FourPointWeber.weber_endpoint`, `FourPointWeber.weber_interval` in `Solution.lean` (SHA-256 `f2d3b3f76bab1b294f4e667635cad1cd86b55e2257737cbb1243b347d8c43f23`). All six kernels accepted the solution. Palomar’s own run recorded acceptance by Lean’s default kernel, con-ron and NanoDa.
+
+| Local kernel | Result |
+|---|---|
+| Lean default | Accepted |
+| Lean paranoid | Accepted |
+| lean4lean | Accepted |
+| nanoda | Accepted |
+| con-leche | Accepted |
+| con-ron | Accepted |
+
+The retained pre-submission Comparator log has SHA-256 `41cc031e1ca2f34e10015cc3a05ea97d699e86d66ff385b759548fcf2409965c`. The exact [submitted source](https://github.com/Ranbaixin/four-point-weber/blob/5ce6e4c3fe9e27b7ef8ceaddb0006282b31584a1/Solution.lean) is pinned to commit `5ce6e4c3fe9e27b7ef8ceaddb0006282b31584a1`. The log digest identifies our local run. It is separate from the service verification record.
